@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Short-term EMI Financing — Students</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAFAF8;
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 3rem 3.5rem 4.5rem;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #2A5C8F;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+  }
+  .page-sub {
+    font-size: 13px;
+    color: #6b6b6b;
+  }
+  .header-badge {
+    background: #E6F1FB;
+    color: #185FA5;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-left: 16px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+
+  /* ── Divider ── */
+  hr { border: none; border-top: 0.5px solid #e0dcd5; margin: 1.75rem 0; }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #2A5C8F;
+    margin-bottom: .9rem;
+  }
+
+  /* ── Context block ── */
+  .context-block {
+    background: #fff;
+    border: 0.5px solid #ddd9d0;
+    border-radius: 14px;
+    padding: 1.4rem 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .context-lead {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .context-body {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .context-body + .context-body {
+    margin-top: 0.5rem;
+  }
+  .context-goals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .goal-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #F5F9FF;
+    border: 0.5px solid #C8DDEF;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .goal-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #D6E8F7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .goal-text {
+    font-size: 12.5px;
+    color: #1a4f82;
+    line-height: 1.5;
+  }
+
+  /* ── Fee card ── */
+  .fee-card {
+    background: #fff;
+    border: 0.5px solid #ddd9d0;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .fee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 20px;
+    border-bottom: 0.5px solid #ece9e2;
+  }
+  .fee-row:last-child { border-bottom: none; }
+  .fee-row.brand-row { background: #F2F9EC; }
+  .fee-row.student-row { background: #FFF8F2; }
+
+  .fee-label { font-weight: 500; font-size: 14px; color: #1a1a1a; }
+  .fee-sub { font-size: 12px; color: #999; margin-top: 2px; }
+  .fee-right { text-align: right; flex-shrink: 0; margin-left: 24px; }
+  .fee-borne { font-weight: 500; font-size: 13px; display: flex; align-items: center; gap: 5px; justify-content: flex-end; }
+  .borne-brand { color: #2E6B12; }
+  .borne-student { color: #a05a00; }
+  .fee-note { font-size: 12px; color: #999; margin-top: 5px; font-style: italic; }
+  .fee-caveat {
+    font-size: 11.5px;
+    color: #888;
+    margin-top: 4px;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  /* Grouped rows */
+  .fee-row-grouped {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 20px;
+    background: #FFF8F2;
+    border-top: 0.5px solid #ece9e2;
+  }
+  .grouped-item { margin-bottom: 10px; }
+  .grouped-item:last-child { margin-bottom: 0; }
+  .grouped-right { text-align: right; flex-shrink: 0; margin-left: 24px; display: flex; flex-direction: column; justify-content: center; }
+
+  /* ── Info box ── */
+  .info-box {
+    background: #fff;
+    border: 0.5px solid #ddd9d0;
+    border-left: 3px solid #2A5C8F;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 12px;
+  }
+  .info-row { font-size: 12.5px; color: #555; padding: 3px 0; display: flex; gap: 8px; align-items: flex-start; }
+  .info-dot { color: #2A5C8F; flex-shrink: 0; font-weight: 600; margin-top: 1px; }
+
+  /* ── Payment options ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .opt-card {
+    background: #fff;
+    border: 0.5px solid #ddd9d0;
+    border-top: 3px solid #ddd9d0;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+  }
+  .opt-card.featured {
+    border: 0.5px solid #2A5C8F;
+    border-top: 3px solid #2A5C8F;
+    background: #F5F9FF;
+  }
+  .opt-tag {
+    display: inline-block;
+    background: #D6E8F7;
+    color: #1a4f82;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .opt-header { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #888; margin-bottom: 3px; letter-spacing: .04em; text-transform: uppercase; font-weight: 500; }
+  .opt-title { font-weight: 500; font-size: 15px; color: #1a1a1a; margin-bottom: 8px; }
+  .opt-body { font-size: 13px; color: #666; line-height: 1.6; }
+  .opt-detail { font-size: 12px; color: #888; margin-top: 6px; line-height: 1.55; }
+
+  .emi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .emi-mini {
+    background: #E8F1FA;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .emi-type { font-size: 11px; color: #2A5C8F; margin-bottom: 3px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+  .emi-val { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+
+  /* ── Partners ── */
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .partner-card {
+    background: #fff;
+    border: 0.5px solid #ddd9d0;
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .partner-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .partner-info {}
+  .partner-name { font-size: 13px; font-weight: 500; color: #1a1a1a; }
+  .partner-sub { font-size: 11.5px; color: #999; margin-top: 2px; line-height: 1.4; }
+  .partner-badge {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #EAF4DE;
+    color: #2E6B12;
+  }
+  .partner-badge-grey {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #F0EDE8;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Short-term EMI financing for students</h1>
+      <p class="page-sub">Available to all enrolled students across campuses via the student app.</p>
+    </div>
+    <span class="header-badge">Student financing</span>
+  </div>
+
+  <!-- What this is -->
+  <p class="section-label">Overview</p>
+  <div class="context-block">
+    <p class="context-lead">A short-term financing option that allows students to split their fee payments into monthly instalments.</p>
+    <p class="context-body">Today, students are expected to pay fees upfront — in full, each semester or year. The EMI financing initiative embeds a structured payment option directly within the student app.</p>
+    <p class="context-body">Once enabled, students can choose to pay their fees in equal monthly instalments, with subvention on academic fees borne by the brand or by the student depending on fee type.</p>
+    <div class="context-goals">
+      <div class="goal-pill">
+        <div class="goal-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <span class="goal-text">Reduce upfront fee burden and improve affordability for enrolled students</span>
+      </div>
+      <div class="goal-pill">
+        <div class="goal-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <span class="goal-text">Offer a seamless, in-app experience — no external paperwork or bank visits</span>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Fee Subvention Structure -->
+  <p class="section-label">Fee subvention structure</p>
+  <div class="fee-card">
+
+    <!-- Tuition row -->
+    <div class="fee-row brand-row">
+      <div>
+        <div class="fee-label">Tuition fee + upskilling fee</div>
+        <div class="fee-sub">Core academic fee</div>
+      </div>
+      <div class="fee-right">
+        <div class="fee-borne borne-brand">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="1" y="7" width="14" height="8" rx="1" stroke="#2E6B12" stroke-width="1.3"/><path d="M4 7V5a4 4 0 018 0v2" stroke="#2E6B12" stroke-width="1.3"/><rect x="7" y="10" width="2" height="2" rx="0.5" fill="#2E6B12"/></svg>
+          Subvention borne by brand
+        </div>
+        <div class="fee-note">Interest borne by brand; processing charges payable by student</div>
+        <div class="fee-caveat">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#bbb" stroke-width="1.2"/><path d="M8 7v4" stroke="#bbb" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="5.5" r=".6" fill="#bbb"/></svg>
+          At the brand's discretion
+        </div>
+      </div>
+    </div>
+
+    <!-- Grouped: Hostel + Transport + Other -->
+    <div class="fee-row-grouped">
+      <div>
+        <div class="grouped-item">
+          <div class="fee-label">Hostel fee</div>
+          <div class="fee-sub">Ad-hoc / accommodation fee</div>
+        </div>
+        <div class="grouped-item">
+          <div class="fee-label">Transport fee</div>
+          <div class="fee-sub">Ad-hoc / commute fee</div>
+        </div>
+        <div class="grouped-item">
+          <div class="fee-label">Other ad-hoc fees</div>
+          <div class="fee-sub">Registration, laptop, and other non-academic components</div>
+        </div>
+      </div>
+      <div class="grouped-right">
+        <div class="fee-borne borne-student" style="white-space:nowrap;">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="#a05a00" stroke-width="1.3"/><path d="M2 14c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="#a05a00" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Subvention borne by student
+        </div>
+        <div class="fee-note">Interest + processing charges applicable</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Info notes -->
+  <div class="info-box">
+    <div class="info-row"><span class="info-dot">—</span> EMI financing is available on all fees. Opting for EMI is at the student's discretion.</div>
+    <div class="info-row"><span class="info-dot">—</span> Once an EMI plan has started, the fee structure cannot be changed.</div>
+    <div class="info-row"><span class="info-dot">—</span> EMI financing is not applicable on late fees.</div>
+    <div class="info-row"><span class="info-dot">—</span> Applicability is configured at a campus × program × batch × student level.</div>
+  </div>
+
+  <hr>
+
+  <!-- Payment Options -->
+  <p class="section-label">Payment options — visible on student app</p>
+  <p style="font-size:12px; color:#888; font-style:italic; margin-top:-6px; margin-bottom:12px;">Depending on brand, and for students who opt for it</p>
+  <div class="two-col">
+
+    <!-- Option 1 -->
+    <div class="opt-card">
+      <div class="opt-header">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Option 1
+      </div>
+      <div class="opt-title">Pay full fee upfront</div>
+      <div class="opt-body">The student pays the total semester or annual fee in a single transaction at the time of fee due. No financing charges apply under this option.</div>
+    </div>
+
+    <!-- Option 2 -->
+    <div class="opt-card featured">
+      <div class="opt-tag">Financing option</div>
+      <div class="opt-header">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2A5C8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        Option 2
+      </div>
+      <div class="opt-title">Pay in monthly instalments</div>
+      <div class="opt-body">The student's fee due for the semester/year is split into equal monthly instalments. The schedule depends on whether the campus runs a semester-wise or annual fee structure.</div>
+      <div class="emi-grid">
+        <div class="emi-mini">
+          <div class="emi-type">Semester-wise</div>
+          <div class="emi-val">4 monthly instalments</div>
+        </div>
+        <div class="emi-mini">
+          <div class="emi-type">Annual</div>
+          <div class="emi-val">8 monthly instalments</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- Financing Partners -->
+  <p class="section-label">Financing partners</p>
+  <div class="three-col">
+
+    <div class="partner-card">
+      <div class="partner-icon-wrap" style="background:#E6F1FB;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div class="partner-info">
+        <div class="partner-name">GrayQuest</div>
+        <div class="partner-sub">Education financing</div>
+        <span class="partner-badge">MoU signed</span>
+      </div>
+    </div>
+
+    <div class="partner-card">
+      <div class="partner-icon-wrap" style="background:#EAF3DE;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="partner-info">
+        <div class="partner-name">Propelld</div>
+        <div class="partner-sub">Student credit solutions</div>
+        <span class="partner-badge-grey">In discussion</span>
+      </div>
+    </div>
+
+    <div class="partner-card">
+      <div class="partner-icon-wrap" style="background:#FFF0E0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a05a00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <div class="partner-info">
+        <div class="partner-name">Avanse</div>
+        <div class="partner-sub">Education loan provider</div>
+        <span class="partner-badge-grey">In discussion</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
